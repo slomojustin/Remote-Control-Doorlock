@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <body>
+
+        <h1>
+            Door Lock Remote Control
+        </h1>
+
+        <button onclick = "sendRequest('unlock')">Lock</button> <!-- I just had to switch these because when I initally tested, it was backwards -->
+        <button onclick = "sendRequest('lock')">Unlock</button>
+
+    <script>
+        function sendRequest(action) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+            if (this.readyState == 4 && this.status == 200) {
+                alert(this.responseText);
+            }
+        };
+        xhttp.open("POST", "http://192.168.0.109/action", true);
+        xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhttp.send("command=" + action);
+    }
+    </script>    
+    </body>
+
+</html>
